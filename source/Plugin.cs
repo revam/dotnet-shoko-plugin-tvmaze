@@ -13,36 +13,8 @@ namespace Shoko.Plugin.TvMaze;
 /// and streaming airing times for TMDB-linked shows from
 /// <see href="https://www.tvmaze.com"/>, keyed through a show's TheTVDB ID.
 /// </summary>
-public class Plugin : IPlugin<TvMazeConfiguration>, IPluginServiceRegistration
+public partial class Plugin : IPlugin<TvMazeConfiguration>, IPluginServiceRegistration
 {
-    /// <summary>
-    /// The embedded resource of the plugin's thumbnail.
-    /// </summary>
-    internal const string ThumbnailResourceName = "Shoko.Plugin.TvMaze.Assets.thumbnail.svg";
-
-    /// <summary>
-    /// The embedded resource of the plugin's icon.
-    /// </summary>
-    internal const string IconResourceName = "Shoko.Plugin.TvMaze.Assets.icon.svg";
-
-    /// <inheritdoc/>
-    public Guid ID { get; private init; } = new("5c09a10b-b36f-4a04-93db-6b085a0aafc2");
-
-    /// <inheritdoc/>
-    public string Name { get; private set; } = "TVmaze";
-
-    /// <inheritdoc/>
-    public string Description { get; private set; } = """
-        Fills in broadcast and streaming airing schedules for TMDB-linked shows from TVmaze,
-        keyed through the TVDB ID.
-    """;
-
-    /// <inheritdoc/>
-    public string? EmbeddedThumbnailResourceName => ThumbnailResourceName;
-
-    /// <inheritdoc/>
-    public string? EmbeddedIconResourceName => IconResourceName;
-
     /// <inheritdoc/>
     public static void RegisterServices(IServiceCollection serviceCollection, IApplicationPaths applicationPaths)
     {
