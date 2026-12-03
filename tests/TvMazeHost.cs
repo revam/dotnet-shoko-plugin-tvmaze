@@ -112,9 +112,15 @@ internal sealed class RecordingScheduleService
 
     public List<(AiringScheduleData Schedule, IReadOnlyList<EpisodeAiringData> Airings)> WrittenAirings { get; } = [];
 
+    /// <summary>
+    /// The retention cutoff the service reports, <c>null</c> while cleanup is off.
+    /// </summary>
+    public DateTime? RetentionCutoff { get; set; }
+
     public RecordingScheduleService()
     {
         var mock = new Mock<IAiringScheduleService>();
+        mock.SetupGet(service => service.RetentionCutoff).Returns(() => RetentionCutoff);
         mock.Setup(service => service.FindOrRegisterChannel(It.IsAny<string>(), It.IsAny<AiringChannelType>(), It.IsAny<string?>()))
             .Returns((string name, AiringChannelType type, string? countryCode) =>
             {

@@ -479,6 +479,22 @@ public sealed class TvMazeAiringScheduleProvider : IAiringScheduleProvider<TvMaz
                 result.SkippedUnnumbered
             );
 
+        // A season that aired wholly before the retention window would be
+        // removed by the next cleanup, and the core refuses to write one, so
+        // it is skipped instead of failing the rest of the show's refresh.
+        if (_airingScheduleService.RetentionCutoff is { } cutoff && result.Airings.Count > 0 &&
+            result.Airings.Max(airing => airing.AiredAt ?? airing.OriginalAiredAt ?? DateTime.MinValue) < cutoff)
+        {
+            _logger.LogDebug(
+                "TVmaze season {SeasonNumber} of show {TvMazeShowID} aired wholly before the retention cutoff {Cutoff:u}; skipping it for TMDB show {TmdbShowID}.",
+                tmdbSeason.SeasonNumber,
+                tvMazeShow.Id,
+                cutoff,
+                show.GetTmdbID()
+            );
+            return false;
+        }
+
         var wroteAnything = false;
 
         // A show with neither a network nor a web channel still has airing

@@ -52,6 +52,24 @@ public class TvMazeAiringScheduleProviderTests
     }
 
     [Fact]
+    public async Task A_season_aired_wholly_before_the_retention_cutoff_is_skipped_rather_than_written()
+    {
+        // The core refuses to write such a season, which failed the whole
+        // refresh, so it is left out before a schedule is even made.
+        using var api = new StubTvMazeApi()
+            .WithShow(FrierenTvdbShowID, "frieren-show.json")
+            .WithEpisodes(FrierenTvMazeShowID, "frieren-episodes.json");
+        var service = new RecordingScheduleService { RetentionCutoff = new DateTime(3000, 1, 1, 0, 0, 0, DateTimeKind.Utc) };
+        var show = TmdbShow(id: 209867, tvdbShowId: FrierenTvdbShowID, TmdbSeason(seasonNumber: 1, id: "1", episodeCount: 28));
+
+        var refreshed = await Provider(api, service).RefreshAsync(ShokoSeries(id: 42, show), TestContext.Current.CancellationToken);
+
+        Assert.False(refreshed);
+        Assert.Empty(service.Schedules);
+        Assert.Empty(service.WrittenAirings);
+    }
+
+    [Fact]
     public async Task A_shoko_series_linked_to_two_tmdb_shows_on_one_tvdb_show_is_looked_up_once_and_written_twice()
     {
         // The split-cour shape: TheTVDB (and so TVmaze) has one show with two
