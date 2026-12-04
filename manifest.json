@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/ShokoAnime/ShokoServer/master/Shoko.BuildTools/manifest.schema.json",
-  "type": "package",
   "id": "5c09a10b-b36f-4a04-93db-6b085a0aafc2",
   "name": "TVmaze",
   "overview": "Fills in broadcast and streaming airing schedules for TMDB-linked shows from TVmaze, keyed through the TVDB ID.",
   "authors": "revam",
   "repository_url": "https://github.com/revam/dotnet-shoko-plugin-tvmaze",
   "tags": [
+    "airing-scheduler",
     "service-registration",
     "airing",
     "schedule",
@@ -14,7 +14,29 @@
     "tmdb",
     "calendar"
   ],
+  "thumbnail_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-tvmaze/stable/source/Assets/thumbnail.svg",
+  "icon_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-tvmaze/stable/source/Assets/icon.svg",
+  "is_meta": false,
   "releases": [
+    {
+      "version": "1.2.2",
+      "tag": "v1.2.2",
+      "released_at": "2026-12-04T22:31:28.0966214Z",
+      "channel": "Stable",
+      "release_notes": "Fixes refreshes that failed for every show with a season that aired more than the server\u0027s airing retention window ago. Such a season is now skipped instead of being written, so the show\u0027s recent seasons still refresh.\n\nRebuilt against the stable abstractions \u00606.0.0\u0060.\n\nRequires Shoko Server 6.0.0 or later.",
+      "is_meta": false,
+      "dependencies": [],
+      "archives": [
+        {
+          "runtime": "any",
+          "abstraction": "6.0.0",
+          "url": "https://github.com/revam/dotnet-shoko-plugin-tvmaze/releases/download/v1.2.2/TVmaze-v1.2.2-any.zip",
+          "checksum": "sha256:d2f722bb200455a7c151e0da4617aee28a14baacba675186c2febd5c9c8d93a2",
+          "packed_size": 54330,
+          "unpacked_size": 142662
+        }
+      ]
+    },
     {
       "version": "1.2.1",
       "tag": "v1.2.1",
@@ -144,6 +166,5 @@
       ]
     }
   ],
-  "thumbnail_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-tvmaze/stable/source/Assets/thumbnail.svg",
-  "icon_url": "https://raw.githubusercontent.com/revam/dotnet-shoko-plugin-tvmaze/stable/source/Assets/icon.svg"
+  "type": "package"
 }
